@@ -178,9 +178,6 @@ const Hero = () => (
     h-[100%] w-[120%] max-w-none
     -translate-x-1/2
     object-contain object-bottom
-    grayscale
-    transition-all duration-700 ease-in-out
-    group-hover:grayscale-0
     md:h-[108%] md:w-[180%] md:left-[-46px]'
       />
 

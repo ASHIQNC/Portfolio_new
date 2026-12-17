@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: sans-serif;
+  --bg: #17111f;
+  --card: #221a2e;
+  --ink: #f3eef7;
+  --mute: #b4a8c2;
+  --line: #3a2f4a;
+  --accent: #e9b44c;
+  --on: #221600;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-theme='light'] {
+  --bg: #f7f5f9;
+  --card: #fff;
+  --ink: #22182e;
+  --mute: #645873;
+  --line: #ded6e6;
+  --accent: #8a5a00;
+  --on: #fff;
+  color-scheme: light;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: sans-serif;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 30;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s ease both;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s,
+    transform 0.6s;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+.bar {
+  position: fixed;
+  left: 0;
+  top: env(safe-area-inset-top, 0px);
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 40;
+}
+.letter {
+  display: inline-block;
+  animation: rise 0.6s ease both;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+.letter:hover {
+  transform: translateY(-8px);
+  color: var(--accent);
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 30s linear infinite;
+}
+.track:hover {
+  animation-play-state: paused;
+}
+.spot {
+  position: relative;
+  overflow: hidden;
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    240px at var(--x) var(--y),
+    rgba(233, 180, 76, 0.18),
+    transparent
+  );
+}
+.spot:hover::after {
+  opacity: 1;
+}
+.ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transition:
+    transform 0.12s ease-out,
+    width 0.2s,
+    height 0.2s,
+    margin 0.2s;
+}
+.ring.big {
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+}
+@media (pointer: coarse) {
+  .ring {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .track {
+    animation: none;
+  }
+  .ring {
+    display: none;
+  }
+}
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  overscroll-behavior: contain;
+}
+@supports selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scroll::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 9px;
+  }
+  .scroll::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-radius: 9px;
+  }
+}
+.wave {
+  animation: wave 3.2s ease-in-out infinite;
+}
+@keyframes wave {
+  10% {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  22% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
+.spin {
+  animation: spin 30s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fill {
+  animation: fill 2.6s linear both;
+}
+@keyframes fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .fill {
+    animation: none;
+  }
+}
+
+/* chatbot charector style */
+
+@theme {
+  --animate-character-float: character-float 3s ease-in-out infinite;
+  --animate-character-blink: character-blink 4s infinite;
+}
+
+@keyframes character-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes character-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes character-talk {
+  from {
+    transform: scaleY(0.7);
+  }
+  to {
+    transform: scaleY(1.8);
+  }
+}
+
+@keyframes character-listen {
+  from {
+    transform: translateY(0) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+
+@keyframes character-thinking {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes character-wave {
+  from {
+    transform: scaleY(0.5);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleY(1.4);
+    opacity: 1;
+  }
+}
+
+/* carousel */
+
+@keyframes stack-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group > div {
+    animation: none !important;
+  }
+}

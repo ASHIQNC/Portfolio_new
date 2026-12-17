@@ -88,7 +88,7 @@ const ME = {
       'Commercetools, Advanced Commerce, Klaviyo, Amplience',
     ],
     [
-      'OXAM',
+      'OXFAM',
       'A commercetools demo storefront with dynamic browsing, cart interactions and customizable components.',
       'Commercetools',
     ],
@@ -190,7 +190,10 @@ const ME = {
       'Do you know backend development?',
       'Yes. I have used Node.js, Express, MongoDB and Supabase in my projects.',
     ],
-    ['What projects have you worked on?', 'Work projects include the Bridge portal, the Ayatacommerce website, CTFoundry, OXAM and Invotools. Personal projects include an AI car search site and a restaurant booking app.'],
+    [
+      'What projects have you worked on?',
+      'Work projects include the Bridge portal, the Ayatacommerce website, CTFoundry, OXAM and Invotools. Personal projects include an AI car search site and a restaurant booking app.',
+    ],
     [
       'How can I contact you?',
       'Email me at ashiqrahman55@gmail.com, or find me on LinkedIn.',

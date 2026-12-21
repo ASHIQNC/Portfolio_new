@@ -603,7 +603,7 @@ import { useState, useRef, useEffect } from 'react';
 import { ME } from '../data/profile';
 import { Icon, SPK } from '../atoms/Icon';
 import ChatCharacter from '../atoms/ChatCharacter';
-
+import { GREETING, SMALL_TALK, COMMON_QUESTIONS } from '../data/chatAnswer';
 function Chat() {
   const [open, setOpen] = useState(false);
   const chatRef = useRef(null);
@@ -694,28 +694,107 @@ function Chat() {
       .replace(/\s+/g, ' ');
 
   // Generate chatbot response
+  // const getReply = (question) => {
+  //   const input = normalize(question);
+
+  //   if (/^(hi|hii|hiii|hello|hey|hai)\b/.test(input)) {
+  //     return "Hey! Welcome to my portfolio. I'm Ashiq. Feel free to ask me about my experience, technical skills or projects!";
+  //   }
+
+  //   if (/^(good morning|good afternoon|good evening)\b/.test(input)) {
+  //     return 'Hello! Thanks for visiting my portfolio. What would you like to know about me?';
+  //   }
+
+  //   if (/^(how are you|how r u)\b/.test(input)) {
+  //     return "I'm doing great, thanks for asking! Hope you're doing well too. How can I help you?";
+  //   }
+
+  //   if (/^(thank you|thanks)\b/.test(input)) {
+  //     return "You're most welcome! Happy to help. Let me know if there's anything else you'd like to know.";
+  //   }
+
+  //   if (/^(bye|goodbye|see you)\b/.test(input)) {
+  //     return 'Thanks for visiting my portfolio! Have a great day!';
+  //   }
+
+  //   // Match existing portfolio questions
+  //   const match = ME.qa.find(([q]) => {
+  //     const storedQuestion = normalize(q);
+
+  //     return (
+  //       input === storedQuestion ||
+  //       (storedQuestion.length > 5 &&
+  //         (input.includes(storedQuestion) || storedQuestion.includes(input)))
+  //     );
+  //   });
+
+  //   if (match) return match[1];
+
+  //   // Match common question keywords
+  //   const keywords = [
+  //     {
+  //       words: ['experience', 'work experience', 'career', 'job'],
+  //       question: 'What is your work experience?',
+  //     },
+  //     {
+  //       words: ['skill', 'skills', 'technologies', 'tech stack', 'technical'],
+  //       question: 'What are your strongest skills?',
+  //     },
+  //     {
+  //       words: ['education', 'degree', 'college', 'study'],
+  //       question: 'What did you study?',
+  //     },
+  //     {
+  //       words: ['project', 'projects', 'portfolio'],
+  //       question: 'What projects have you worked on?',
+  //     },
+  //     {
+  //       words: ['contact', 'email', 'reach'],
+  //       question: 'How can I contact you?',
+  //     },
+  //     {
+  //       words: ['byjus', 'byju'],
+  //       question: 'What did you do at BYJU’S?',
+  //     },
+  //     {
+  //       words: ['bridge', 'ayataone'],
+  //       question: 'What is the Bridge portal?',
+  //     },
+  //     {
+  //       words: ['commerce', 'commercetools', 'cms'],
+  //       question: 'What commerce platforms do you know?',
+  //     },
+  //   ];
+
+  //   for (const item of keywords) {
+  //     if (item.words.some((word) => input.includes(word))) {
+  //       const answer = ME.qa.find(
+  //         ([q]) => normalize(q) === normalize(item.question),
+  //       );
+
+  //       if (answer) return answer[1];
+  //     }
+  //   }
+
+  //   return "I'm not sure I understood that. You can ask me about my experience, skills, projects, education or technical background.";
+  // };
+  // Generate chatbot response
   const getReply = (question) => {
-    const input = normalize(question);
+    const full = normalize(question);
+    // Drop a leading "hi" so that "hi, tell me about ashiq" still gets answered
+    const input = full.replace(
+      /^(h+i+|h+y+|hello+|helo|hlo|he+y+|hai|hii+e|yo)\b( there| ashiq| bro)?\s*/,
+      '',
+    );
 
-    if (/^(hi|hii|hiii|hello|hey|hai)\b/.test(input)) {
-      return "Hey! Welcome to my portfolio. I'm Ashiq. Feel free to ask me about my experience, technical skills or projects!";
+    if (!input) {
+      return full
+        ? GREETING
+        : 'Please type a question about my experience, skills or projects.';
     }
 
-    if (/^(good morning|good afternoon|good evening)\b/.test(input)) {
-      return 'Hello! Thanks for visiting my portfolio. What would you like to know about me?';
-    }
-
-    if (/^(how are you|how r u)\b/.test(input)) {
-      return "I'm doing great, thanks for asking! Hope you're doing well too. How can I help you?";
-    }
-
-    if (/^(thank you|thanks)\b/.test(input)) {
-      return "You're most welcome! Happy to help. Let me know if there's anything else you'd like to know.";
-    }
-
-    if (/^(bye|goodbye|see you)\b/.test(input)) {
-      return 'Thanks for visiting my portfolio! Have a great day!';
-    }
+    const talk = SMALL_TALK.find(([pattern]) => pattern.test(input));
+    if (talk) return talk[1];
 
     // Match existing portfolio questions
     const match = ME.qa.find(([q]) => {
@@ -724,20 +803,24 @@ function Chat() {
       return (
         input === storedQuestion ||
         (storedQuestion.length > 5 &&
-          (input.includes(storedQuestion) || storedQuestion.includes(input)))
+          (input.includes(storedQuestion) ||
+            (input.length > 8 && storedQuestion.includes(input))))
       );
     });
 
     if (match) return match[1];
 
+    const common = COMMON_QUESTIONS.find(([pattern]) => pattern.test(input));
+    if (common) return common[1];
+
     // Match common question keywords
     const keywords = [
       {
-        words: ['experience', 'work experience', 'career', 'job'],
+        words: ['experience', 'career', 'job'],
         question: 'What is your work experience?',
       },
       {
-        words: ['skill', 'skills', 'technologies', 'tech stack', 'technical'],
+        words: ['skill', 'technologies', 'tech stack', 'technical'],
         question: 'What are your strongest skills?',
       },
       {
@@ -745,23 +828,17 @@ function Chat() {
         question: 'What did you study?',
       },
       {
-        words: ['project', 'projects', 'portfolio'],
+        words: ['project', 'portfolio'],
         question: 'What projects have you worked on?',
       },
       {
         words: ['contact', 'email', 'reach'],
         question: 'How can I contact you?',
       },
+      { words: ['byju'], question: 'What did you do at BYJU’S?' },
+      { words: ['bridge', 'ayataone'], question: 'What is the Bridge portal?' },
       {
-        words: ['byjus', 'byju'],
-        question: 'What did you do at BYJU’S?',
-      },
-      {
-        words: ['bridge', 'ayataone'],
-        question: 'What is the Bridge portal?',
-      },
-      {
-        words: ['commerce', 'commercetools', 'cms'],
+        words: ['commerce', 'cms'],
         question: 'What commerce platforms do you know?',
       },
     ];
@@ -778,7 +855,6 @@ function Chat() {
 
     return "I'm not sure I understood that. You can ask me about my experience, skills, projects, education or technical background.";
   };
-
   // Process typed or spoken question
   const processQuestion = (question) => {
     const trimmed = question.trim();

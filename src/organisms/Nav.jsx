@@ -1,14 +1,24 @@
 import { useState, useEffect } from 'react';
 import { ME } from '../data/profile';
 import { Icon } from '../atoms/Icon';
-import { Experience } from '../organisms/Experience';
-import { Projects } from '../organisms/Projects';
-import { Skills } from '../organisms/Skills';
-import { Contact } from '../organisms/Contact';
+// import { Experience } from '../organisms/Experience';
+// import { Projects } from '../organisms/Projects';
+// import { Skills } from '../organisms/Skills';
+// import { Contact } from '../organisms/Contact';
 
 function Nav() {
-  const [light, setLight] = useState(true);
+  // Read the theme that index.html has already applied
+  const [light, setLight] = useState(
+    () => document.documentElement.dataset.theme !== 'dark',
+  );
   const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    const theme = light ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {}
+  }, [light]);
   useEffect(() => {
     document.documentElement.dataset.theme = light ? 'light' : 'dark';
   }, [light]);

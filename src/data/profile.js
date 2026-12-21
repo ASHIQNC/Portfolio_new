@@ -128,12 +128,12 @@ const ME = {
       'React, Express, MongoDB, EmailJS',
       'https://aquamarine-tarsier-c6edaf.netlify.app/',
     ],
-    [
-      'Career web App',
-      'Course selection with protected routes, search and admin tools.',
-      'Angular, SCSS, Express, MongoDB',
-      'https://superb-otter-2be115.netlify.app/school',
-    ],
+    // [
+    //   'Career web App',
+    //   'Course selection with protected routes, search and admin tools.',
+    //   'Angular, SCSS, Express, MongoDB',
+    //   'https://superb-otter-2be115.netlify.app/school',
+    // ],
   ],
   skills: [
     [
